@@ -72,10 +72,6 @@ def run_allbutn_experiment(m, k, ns, phis, n_roots=500, seed=0, paired=True,
 def run_allbutn_sweep(ms=range(3, 9), ns=(50, 100),
                       phis=(0.2, 0.4, 0.6, 0.8, 1.0), n_roots=200, seed=0,
                       paired=True, results_dir=RESULTS_DIR):
-    """
-    Runs run_allbutn_experiment for every m in ms and every k in 2..m-1,
-    then saves ONE combined allbutone_elections.csv / allbutone_summary.csv.
-    """
     parts = []
     for m in ms:
         for k in range(2, m):
