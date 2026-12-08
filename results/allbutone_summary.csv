@@ -1,4 +1,4 @@
-m,k,n,phi,n_roots,mean_p_wrong,se_p_wrong,mean_e_replaced,frac_adv_flip,mean_max_replaced,frac_roots_p_wrong_pos,mean_n_types
+m,k,n,phi,n_roots,mean_p_wrong,se_p_wrong,mean_e_replaced,proportion_with_flip,mean_max_replaced,frac_roots_p_wrong_pos,mean_n_types
 3,2,50,0.2,200,0.0,0.0,0.0,0.0,0.0,0.0,4.72
 3,2,50,0.4,200,0.0027,0.0026999999999999997,0.0027,0.005,0.005,0.005,5.745
 3,2,50,0.6,200,0.0064,0.0038168102128616536,0.0064,0.015,0.015,0.015,5.95
