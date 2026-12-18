@@ -16,7 +16,7 @@ def _summarize(elections):
                  se_p_wrong=("p_wrong",
                              lambda x: x.std(ddof=1) / np.sqrt(len(x))),
                  mean_e_replaced=("e_replaced", "mean"),
-                 frac_adv_flip=("adv_flip", "mean"),
+                 proportion_with_flip=("adv_flip", "mean"),
                  mean_max_replaced=("max_replaced", "mean"),
                  frac_roots_p_wrong_pos=("p_wrong",
                                          lambda x: (x > 0).mean()),
@@ -27,8 +27,8 @@ def _summarize(elections):
 def _save(elections, summary, results_dir):
     results_dir = Path(results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
-    elections.to_csv(results_dir / "allbutone_elections.csv", index=False)
-    summary.to_csv(results_dir / "allbutone_summary.csv", index=False)
+    elections.to_csv(results_dir / "droop_allbutone_elections.csv", index=False)
+    summary.to_csv(results_dir / "droop_allbutone_summary.csv", index=False)
     return results_dir
 
 
@@ -39,7 +39,7 @@ def run_allbutn_experiment(m, k, ns, phis, n_roots=500, seed=0, paired=True,
 
     paired : if True, the rng seed ignores phi, so root r at size n uses the
              same uniforms at every phi (phi comparisons are paired).
-    save   : write the two CSVs (allbutone_elections / allbutone_summary).
+    save   : write the two CSVs
     """
     ns = [ns] if np.isscalar(ns) else list(ns)
     phis = [phis] if np.isscalar(phis) else list(phis)
@@ -69,7 +69,7 @@ def run_allbutn_experiment(m, k, ns, phis, n_roots=500, seed=0, paired=True,
     return elections, summary
 
 
-def run_allbutn_sweep(ms=range(3, 9), ns=(50, 100),
+def run_allbutn_sweep(ms=range(3, 9), ns=(50, 100, 200, 500),
                       phis=(0.2, 0.4, 0.6, 0.8, 1.0), n_roots=200, seed=0,
                       paired=True, results_dir=RESULTS_DIR):
     parts = []

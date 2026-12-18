@@ -12,7 +12,7 @@ Metrics:
     flipping: rankings that change the winners, with probabilities
 
 STV rules (I will try to update w/ different rules soon!):
-    Droop quota
+    Droop/hare quota
     Fractional transfers
     Tie breaker = lowest candidate ID
     All complete rankings
@@ -35,7 +35,8 @@ def to_arrays(profile):
     """
     Converts election profile into two arrays:
     B: lists all distinct rankings as lists of candidate IDs
-    w: lists counts of each distinct ranking
+    w: lists counts of ea
+    ch distinct ranking
     """
     B = np.array(list(profile.keys()), dtype=np.int64)
     w = np.array(list(profile.values()), dtype=float)
@@ -44,7 +45,13 @@ def to_arrays(profile):
 
 def stv(B, w, m, k):
     w = w.astype(float).copy()
-    quota = int(w.sum() // (k + 1)) + 1  # TO DO: take as argument...
+    # Droop Quota:
+    quota = int(w.sum() // (k + 1)) + 1
+
+    # Hare Quota:\
+    
+    # quota = int(w.sum() / k)
+
     cont = np.ones(m + 1, dtype=bool)
     rows = np.arange(len(B))
     winners, nwin = 0, 0
